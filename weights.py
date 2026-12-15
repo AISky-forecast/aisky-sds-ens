@@ -52,7 +52,7 @@ def install(source, dest):
         verify(folder)
         for path in folder.glob("*.pt"):
             path.replace(dest / path.name)
-    print(f"GenDust weights verified in {dest.resolve()}")
+    print(f"GenDust weights installed in {dest.resolve()}")
 
 
 if __name__ == "__main__":

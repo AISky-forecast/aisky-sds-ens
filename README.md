@@ -6,11 +6,11 @@
 
 ![GenDust framework showing latent flow matching and autoregressive ensemble forecasting](assets/framework.png)
 
-GenDust jointly forecasts dust, weather and land-surface conditions. Each member starts from eight consecutive GEOS-FP states and advances in 24-hour blocks. This inference repository is published as `aisky-sds-ens`. The model runs from exported TorchScript graphs.
+GenDust is a generative model that jointly forecasts dust, weather and land-surface conditions. Each ensemble member starts from eight consecutive GEOS-FP analyses and advances in 24-hour blocks.
 
 ## Install
 
-Use Linux, Python 3.10–3.12 and an NVIDIA GPU with native BF16 support. We tested on NVIDIA L40 with Python 3.10 and PyTorch 2.9.1 (CUDA 12.8).
+Use Linux, Python 3.10–3.12 and an NVIDIA GPU with native BF16 support.
 
 ```bash
 git clone https://github.com/AISky-forecast/aisky-sds-ens.git
@@ -20,17 +20,21 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### Model package
+## Download the model
 
-Choose one of the following ways to install `GenDust-v1.tar` (2.6 GiB). Both use the same installer, which verifies the archive and each extracted file against [SHA256SUMS](SHA256SUMS).
+Install `GenDust-v1.tar` (2.6 GiB) using either method. Both install the model in `weights/`.
 
-**Automatic download.** Run this command from the repository root to download the [model package](https://huggingface.co/zhangxutao/GenDust/resolve/main/GenDust-v1.tar) from Hugging Face and install it in `weights/`.
+**1. Hugging Face · automatic download**
+
+Run the following command from the repository root to download and install [GenDust v1](https://huggingface.co/zhangxutao/GenDust/resolve/main/GenDust-v1.tar).
 
 ```bash
 python weights.py
 ```
 
-**Manual download.** Download the archive from [Baidu Netdisk / 百度网盘](https://pan.baidu.com/s/1z9OU_OYJVh5cX0rDMlg0Ig?pwd=1234) (extraction code `1234`) or [Hugging Face](https://huggingface.co/zhangxutao/GenDust/tree/main). Pass the local file path to the installer. The Baidu share link opens a web page and requires a browser.
+**2. Baidu Netdisk · manual download**
+
+Download `GenDust-v1.tar` from [Baidu Netdisk / 百度网盘](https://pan.baidu.com/s/1z9OU_OYJVh5cX0rDMlg0Ig?pwd=1234) (提取码 `1234`), then install it from the local file.
 
 ```bash
 python weights.py /path/to/GenDust-v1.tar
@@ -76,7 +80,7 @@ For specific GPUs and an explicit split, use `--gpu-ids 0,2 --members-per-gpu 16
 
 ## Output
 
-Each 3-hour lead produces NetCDF4 files in physical units. Filenames retain the AISky-SDS-FM archive convention.
+Each 3-hour lead produces NetCDF4 files in physical units.
 
 ```text
 trial/20251210_2230/
@@ -85,6 +89,6 @@ trial/20251210_2230/
     └── AISky-SDS-FM_20251210_2230+20251211_0130_ens001_V01.nc
 ```
 
-Both field options accept `dust` (13 variables), `weather` (29 meteorological and 3 land-surface variables), `all`, `none` or a comma-separated list from [fields.json](fields.json). For the original archive selection, use `--member-fields DUEXTTAU,DUSMASS --mean-fields all` to save individual dust optical depths at 550 nm and surface dust concentrations alongside all 45 ensemble means.
+Both field options accept `dust` (13 variables), `weather` (29 meteorological and 3 land-surface variables), `all`, `none` or a comma-separated list from [fields.json](fields.json). Use `--member-fields DUEXTTAU,DUSMASS --mean-fields all` to save individual dust optical depths at 550 nm and surface dust concentrations alongside all 45 ensemble means.
 
-Allow roughly 13 GB of input traffic for a fresh cycle. The eight cached states occupy about 600 MB. The default 30-member, 15-day run produces 168 GB before compression and uses 18 GB of temporary storage. Output appears in the cycle directory once the forecast completes.
+Each new initialisation downloads about 13 GB of GEOS-FP data. The eight cached states occupy about 600 MB. The default 30-member, 15-day run produces 168 GB before compression and uses 18 GB of temporary storage.
