@@ -2,8 +2,6 @@
 
 **Global ensemble dust forecasts** · 3-hourly · up to 15 days · 0.25° × 0.3125°
 
-[Hugging Face](https://huggingface.co/zhangxutao/GenDust) · [Baidu Netdisk / 百度网盘](https://pan.baidu.com/s/1z9OU_OYJVh5cX0rDMlg0Ig?pwd=1234) (提取码 `1234`) · [Quick start](#install) · [Output fields](fields.json)
-
 ![GenDust framework showing latent flow matching and autoregressive ensemble forecasting](assets/framework.png)
 
 GenDust is a generative model that jointly forecasts dust, weather and land-surface conditions. Each ensemble member starts from eight consecutive GEOS-FP analyses and advances in 24-hour blocks.
