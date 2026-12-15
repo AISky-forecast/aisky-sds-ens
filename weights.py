@@ -14,6 +14,7 @@ HASHES = {
     for h, path in (s.split() for s in (ROOT / "SHA256SUMS").read_text().splitlines())
 }
 ARCHIVE = "GenDust-v1.tar"
+DEFAULT_URL = f"https://huggingface.co/zhangxutao/GenDust/resolve/main/{ARCHIVE}"
 
 
 def check(path, key):
@@ -56,7 +57,10 @@ def install(source, dest):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("source", help="URL or path to GenDust-v1.tar")
+    p.add_argument(
+        "source", nargs="?", default=DEFAULT_URL,
+        help="URL or path to GenDust-v1.tar (default: download from Hugging Face)",
+    )
     p.add_argument("--weights", type=Path, default=Path("weights"))
     args = p.parse_args()
     install(args.source, args.weights)

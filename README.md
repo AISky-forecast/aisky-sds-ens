@@ -2,6 +2,8 @@
 
 **Global ensemble dust forecasts** · 3-hourly · up to 15 days · 0.25° × 0.3125°
 
+[Hugging Face](https://huggingface.co/zhangxutao/GenDust) · [Baidu Netdisk / 百度网盘](https://pan.baidu.com/s/1z9OU_OYJVh5cX0rDMlg0Ig?pwd=1234) (提取码 `1234`) · [Quick start](#install) · [Output fields](fields.json)
+
 ![GenDust framework showing latent flow matching and autoregressive ensemble forecasting](assets/framework.png)
 
 GenDust jointly forecasts dust, weather and land-surface conditions. Each member starts from eight consecutive GEOS-FP states and advances in 24-hour blocks. This inference repository is published as `aisky-sds-ens`. The model runs from exported TorchScript graphs.
@@ -20,11 +22,17 @@ python -m pip install -r requirements.txt
 
 ### Model package
 
-The Hugging Face link below is a **placeholder** pending release. The installer accepts a direct URL or a local copy of `GenDust-v1.tar` (2.6 GiB). It verifies the archive and each extracted file against [SHA256SUMS](SHA256SUMS).
+Choose one of the following ways to install `GenDust-v1.tar` (2.6 GiB). Both use the same installer, which verifies the archive and each extracted file against [SHA256SUMS](SHA256SUMS).
+
+**Automatic download.** Run this command from the repository root to download the [model package](https://huggingface.co/zhangxutao/GenDust/resolve/main/GenDust-v1.tar) from Hugging Face and install it in `weights/`.
 
 ```bash
-python weights.py https://huggingface.co/OWNER/GenDust/resolve/main/GenDust-v1.tar
-# Or install a local copy
+python weights.py
+```
+
+**Manual download.** Download the archive from [Baidu Netdisk / 百度网盘](https://pan.baidu.com/s/1z9OU_OYJVh5cX0rDMlg0Ig?pwd=1234) (extraction code `1234`) or [Hugging Face](https://huggingface.co/zhangxutao/GenDust/tree/main). Pass the local file path to the installer. The Baidu share link opens a web page and requires a browser.
+
+```bash
 python weights.py /path/to/GenDust-v1.tar
 ```
 
