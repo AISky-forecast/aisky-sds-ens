@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+.ruff_cache/
+.pytest_cache/
+weights/
+cache/
+output/
+*.pt
+*.pth
+*.nc
+*.nc4
+*.part
+*.bin
+*.tar
+*.log
+.env
